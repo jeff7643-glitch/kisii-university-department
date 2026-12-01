@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Department of Computer Science programmes, lecture timetable, and student registration.">
+  <title>Department of Computer Science | KISII UNIVERSITY</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #102a43;
+      --blue: #1769aa;
+      --pale-blue: #eaf3fa;
+      --ink: #243b53;
+      --muted: #526579;
+      --line: #d7e1ea;
+      --surface: #ffffff;
+      --page: #f5f8fb;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--page);
+      color: var(--ink);
+      font: 16px/1.6 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    a {
+      color: var(--blue);
+    }
+
+    a:hover {
+      color: var(--navy);
+    }
+
+    .site-header {
+      background: var(--navy);
+      color: var(--surface);
+    }
+
+    .header-inner,
+    main,
+    .footer-inner {
+      width: min(1100px, calc(100% - 2rem));
+      margin-inline: auto;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      padding-block: 1rem;
+    }
+
+    .brand {
+      color: inherit;
+      font-size: 1.05rem;
+      font-weight: 750;
+      line-height: 1.3;
+      text-decoration: none;
+    }
+
+    .brand span {
+      display: block;
+      color: #c9d9e8;
+      font-size: 0.8rem;
+      font-weight: 400;
+    }
+
+    nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem 1.1rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    nav a {
+      color: var(--surface);
+      font-size: 0.93rem;
+      text-decoration: none;
+    }
+
+    nav a:hover,
+    nav a:focus-visible {
+      color: #c9e6ff;
+      text-decoration: underline;
+    }
+
+    .hero {
+      padding: clamp(3rem, 8vw, 6rem) 1rem;
+      background: linear-gradient(120deg, #eaf3fa, #d6e8f5);
+      text-align: center;
+    }
+
+    .hero-inner {
+      width: min(760px, 100%);
+      margin-inline: auto;
+    }
+
+    .eyebrow {
+      margin: 0 0 0.5rem;
+      color: var(--blue);
+      font-size: 0.82rem;
+      font-weight: 750;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    h3 {
+      color: var(--navy);
+      line-height: 1.2;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.2rem, 6vw, 3.8rem);
+    }
+
+    .hero p:not(.eyebrow) {
+      margin: 1rem auto 1.5rem;
+      color: #334e68;
+      font-size: 1.12rem;
+    }
+
+    .button {
+      display: inline-block;
+      border-radius: 0.4rem;
+      padding: 0.7rem 1.1rem;
+      background: var(--blue);
+      color: var(--surface);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .button:hover,
+    .button:focus-visible {
+      background: var(--navy);
+      color: var(--surface);
+    }
+
+    main {
+      padding-block: 2rem 4rem;
+    }
+
+    .content-section {
+      margin-top: 1.5rem;
+      border: 1px solid var(--line);
+      border-radius: 0.65rem;
+      padding: clamp(1.25rem, 4vw, 2rem);
+      background: var(--surface);
+      box-shadow: 0 3px 14px rgb(16 42 67 / 5%);
+      scroll-margin-top: 1rem;
+    }
+
+    .content-section h2 {
+      margin-top: 0;
+      margin-bottom: 0.6rem;
+      font-size: 1.65rem;
+    }
+
+    .section-intro {
+      margin-top: 0;
+      color: var(--muted);
+    }
+
+    .program-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.8rem;
+      margin-bottom: 0;
+      padding-left: 1.25rem;
+    }
+
+    .program-list li {
+      padding: 0.55rem 0.65rem;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    caption {
+      padding-bottom: 0.75rem;
+      color: var(--muted);
+      text-align: left;
+    }
+
+    th,
+    td {
+      border: 1px solid var(--line);
+      padding: 0.75rem;
+      vertical-align: top;
+    }
+
+    thead {
+      background: var(--pale-blue);
+    }
+
+    th {
+      color: var(--navy);
+    }
+
+    tbody tr:nth-child(even) {
+      background: #f8fafc;
+    }
+
+    .resource-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.75rem;
+      margin: 1rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .resource-list a {
+      display: block;
+      height: 100%;
+      border: 1px solid var(--line);
+      border-radius: 0.45rem;
+      padding: 0.85rem;
+      text-decoration: none;
+    }
+
+    .resource-list a:hover,
+    .resource-list a:focus-visible {
+      background: var(--pale-blue);
+      text-decoration: underline;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .form-field {
+      display: grid;
+      gap: 0.35rem;
+    }
+
+    .form-field--full,
+    fieldset,
+    .form-actions {
+      grid-column: 1 / -1;
+    }
+
+    label,
+    legend {
+      color: var(--navy);
+      font-weight: 650;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      border: 1px solid #9fb3c8;
+      border-radius: 0.35rem;
+      padding: 0.65rem 0.7rem;
+      background: var(--surface);
+      color: var(--ink);
+      font: inherit;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: 3px solid #b7dcf8;
+      border-color: var(--blue);
+    }
+
+    fieldset {
+      margin: 0;
+      border: 1px solid var(--line);
+      border-radius: 0.4rem;
+      padding: 0.8rem 1rem 1rem;
+    }
+
+    .choice-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem 1.25rem;
+      margin-top: 0.5rem;
+    }
+
+    .choice {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-weight: 400;
+    }
+
+    .choice input {
+      width: auto;
+    }
+
+    .form-actions button {
+      border: 0;
+      border-radius: 0.4rem;
+      padding: 0.75rem 1.2rem;
+      background: var(--blue);
+      color: var(--surface);
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .form-actions button:hover,
+    .form-actions button:focus-visible {
+      background: var(--navy);
+    }
+
+    .form-note {
+      margin: 0.75rem 0 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .site-footer {
+      background: var(--navy);
+      color: #e5edf5;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem 2rem;
+      padding-block: 1.5rem;
+    }
+
+    .footer-inner p {
+      margin: 0;
+    }
+
+    .site-footer a {
+      color: #c9e6ff;
+    }
+
+    @media (max-width: 680px) {
+      .header-inner {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      nav ul {
+        gap: 0.45rem 0.9rem;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .form-field--full,
+      fieldset,
+      .form-actions {
+        grid-column: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#home">
+        KISII UNIVERSITY
+        <span>Department of Computer Science</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#programmes">Programmes</a></li>
+          <li><a href="#timetable">Timetable</a></li>
+          <li><a href="#resources">Resources</a></li>
+          <li><a href="#registration">Register</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="home" aria-labelledby="page-title">
+    <div class="hero-inner">
+      <p class="eyebrow">Learn. Create. Make an impact.</p>
+      <h1 id="page-title">Department of Computer Science</h1>
+      <p>Build the knowledge and practical skills to solve real-world problems through computing, technology, and innovation.</p>
+      <a class="button" href="#programmes">Explore our programmes</a>
+    </div>
+  </section>
+
+  <main>
+    <section class="content-section" id="about" aria-labelledby="about-title">
+      <h2 id="about-title">Welcome to the Department</h2>
+      <p>KISII UNIVERSITY's Department of Computer Science prepares students for a changing digital world. Our teaching combines strong academic foundations with hands-on projects, collaborative learning, and guidance from experienced faculty.</p>
+      <p>Whether you are beginning your studies or developing advanced expertise, you will find opportunities to explore computing and contribute to a supportive academic community.</p>
+    </section>
+
+    <section class="content-section" id="programmes" aria-labelledby="programmes-title">
+      <h2 id="programmes-title">Academic Programmes</h2>
+      <p class="section-intro">Choose a programme that matches your interests and career goals.</p>
+      <ul class="program-list">
+        <li>Bachelor of Science in Computer Science</li>
+        <li>Bachelor of Science in Information Technology</li>
+        <li>Bachelor of Science in Software Engineering</li>
+        <li>Diploma in Computer Applications</li>
+        <li>Master of Science in Data Science</li>
+        <li>Master of Science in Cybersecurity</li>
+      </ul>
+    </section>
+
+    <section class="content-section" id="timetable" aria-labelledby="timetable-title">
+      <h2 id="timetable-title">Lecture Timetable</h2>
+      <p class="section-intro">Sample first-year timetable. Please check the student portal for any updates.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>Computer Science — Year 1, Semester 1</caption>
+          <thead>
+            <tr>
+              <th scope="col">Day</th>
+              <th scope="col">9:00–11:00</th>
+              <th scope="col">11:30–13:30</th>
+              <th scope="col">14:00–16:00</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Monday</th>
+              <td>Programming Fundamentals</td>
+              <td>Discrete Mathematics</td>
+              <td>Study and tutorial</td>
+            </tr>
+            <tr>
+              <th scope="row">Tuesday</th>
+              <td>Computer Systems</td>
+              <td>Web Development Lab</td>
+              <td>Web Development Lab</td>
+            </tr>
+            <tr>
+              <th scope="row">Wednesday</th>
+              <td>Discrete Mathematics</td>
+              <td>Academic Writing</td>
+              <td>Programming Workshop</td>
+            </tr>
+            <tr>
+              <th scope="row">Thursday</th>
+              <td>Programming Fundamentals</td>
+              <td>Computer Systems</td>
+              <td>Faculty seminar</td>
+            </tr>
+            <tr>
+              <th scope="row">Friday</th>
+              <td>Web Development</td>
+              <td>Group project</td>
+              <td>Office hours</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="content-section" id="resources" aria-labelledby="resources-title">
+      <h2 id="resources-title">Student Resources</h2>
+      <p class="section-intro">Quick links to useful university and academic resources.</p>
+      <ul class="resource-list">
+        <li><a href="#registration">Student registration form</a></li>
+        <li><a href="#timetable">Department lecture timetable</a></li>
+        <li><a href="https://scholar.google.com/" target="_blank" rel="noopener noreferrer">Google Scholar research search (opens in a new tab)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Learn" target="_blank" rel="noopener noreferrer">MDN web development learning resources (opens in a new tab)</a></li>
+      </ul>
+    </section>
+
+    <section class="content-section" id="registration" aria-labelledby="registration-title">
+      <h2 id="registration-title">Student Registration</h2>
+      <p class="section-intro">Complete the form to register your interest in a department programme.</p>
+      <form action="#" method="get">
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="full-name">Full name</label>
+            <input id="full-name" name="full_name" type="text" autocomplete="name" required>
+          </div>
+          <div class="form-field">
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="form-field">
+            <label for="student-id">Student ID (if available)</label>
+            <input id="student-id" name="student_id" type="text" autocomplete="off">
+          </div>
+          <div class="form-field">
+            <label for="programme">Programme of interest</label>
+            <select id="programme" name="programme" required>
+              <option value="">Select a programme</option>
+              <option value="computer-science">BSc Computer Science</option>
+              <option value="information-technology">BSc Information Technology</option>
+              <option value="software-engineering">BSc Software Engineering</option>
+              <option value="computer-applications">Diploma in Computer Applications</option>
+              <option value="data-science">MSc Data Science</option>
+              <option value="cybersecurity">MSc Cybersecurity</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="study-year">Year of study</label>
+            <select id="study-year" name="study_year" required>
+              <option value="">Select a year</option>
+              <option value="1">Year 1</option>
+              <option value="2">Year 2</option>
+              <option value="3">Year 3</option>
+              <option value="4">Year 4</option>
+              <option value="postgraduate">Postgraduate</option>
+            </select>
+          </div>
+          <fieldset>
+            <legend>Preferred study mode</legend>
+            <div class="choice-list">
+              <label class="choice"><input type="radio" name="study_mode" value="full-time" required> Full-time</label>
+              <label class="choice"><input type="radio" name="study_mode" value="part-time"> Part-time</label>
+            </div>
+          </fieldset>
+          <div class="form-field form-field--full">
+            <label for="message">Questions or additional information</label>
+            <textarea id="message" name="message" rows="4"></textarea>
+          </div>
+          <div class="form-actions">
+            <button type="submit">Submit registration</button>
+            <p class="form-note">This demonstration form does not send information to a server.</p>
+          </div>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>&copy; 2026 KISII UNIVERSITY, Department of Computer Science</p>
+      <p><a href="#home">Back to top</a></p>
+    </div>
+  </footer>
+</body>
+</html>
