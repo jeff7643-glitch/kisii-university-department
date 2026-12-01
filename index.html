@@ -69,6 +69,21 @@
       text-decoration: none;
     }
 
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .university-logo {
+      width: 54px;
+      height: 54px;
+      border: 2px solid rgb(255 255 255 / 75%);
+      border-radius: 50%;
+      object-fit: cover;
+      background: var(--surface);
+    }
+
     .brand span {
       display: block;
       color: #c9d9e8;
@@ -133,6 +148,21 @@
       margin: 1rem auto 1.5rem;
       color: #334e68;
       font-size: 1.12rem;
+    }
+
+    .campus-gallery {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .campus-gallery img {
+      width: 100%;
+      height: 230px;
+      border-radius: 0.65rem;
+      object-fit: cover;
+      box-shadow: 0 4px 16px rgb(16 42 67 / 12%);
     }
 
     .button {
@@ -363,6 +393,14 @@
         flex-direction: column;
       }
 
+      .campus-gallery {
+        grid-template-columns: 1fr;
+      }
+
+      .campus-gallery img {
+        height: 210px;
+      }
+
       nav ul {
         gap: 0.45rem 0.9rem;
       }
@@ -382,10 +420,13 @@
 <body>
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="#home">
-        KISII UNIVERSITY
-        <span>Department of Computer Science</span>
-      </a>
+      <div class="brand-wrap">
+        <img class="university-logo" src="assets/kisii-university-logo.jpeg" alt="KISII UNIVERSITY crest">
+        <a class="brand" href="#home">
+          KISII UNIVERSITY
+          <span>Department of Computer Science</span>
+        </a>
+      </div>
       <nav aria-label="Main navigation">
         <ul>
           <li><a href="#about">About</a></li>
@@ -408,6 +449,12 @@
   </section>
 
   <main>
+    <section class="campus-gallery" aria-label="KISII UNIVERSITY campus photos">
+      <img src="assets/kisii-university-gate.jpeg" alt="Entrance to KISII UNIVERSITY">
+      <img src="assets/kisii-university-building.jpeg" alt="KISII UNIVERSITY administration building">
+      <img src="assets/kisii-university-campus-sign.jpeg" alt="KISII UNIVERSITY campus sign">
+    </section>
+
     <section class="content-section" id="about" aria-labelledby="about-title">
       <h2 id="about-title">Welcome to the Department</h2>
       <p>KISII UNIVERSITY's Department of Computer Science prepares students for a changing digital world. Our teaching combines strong academic foundations with hands-on projects, collaborative learning, and guidance from experienced faculty.</p>
