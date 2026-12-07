@@ -207,6 +207,44 @@
       box-shadow: 0 18px 34px rgb(9 43 76 / 20%);
     }
 
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+      gap: 1rem;
+    }
+
+    .media-card {
+      display: grid;
+      align-content: start;
+      gap: 0.8rem;
+      margin: 0;
+      border: 1px solid var(--line);
+      border-radius: 0.85rem;
+      padding: 1rem;
+      background: linear-gradient(145deg, #fff, #f5f9fc);
+    }
+
+    .media-card video {
+      display: block;
+      width: 100%;
+      max-height: 520px;
+      border-radius: 0.65rem;
+      background: #071f37;
+      object-fit: contain;
+    }
+
+    .media-card audio {
+      display: block;
+      width: 100%;
+      margin-block: 0.5rem;
+    }
+
+    .media-card figcaption {
+      color: var(--muted);
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
     .button {
       display: inline-block;
       border: 1px solid var(--gold);
@@ -564,6 +602,7 @@
         <ul>
           <li><a href="#about">About</a></li>
           <li><a href="#programmes">Programmes</a></li>
+          <li><a href="#multimedia">Media</a></li>
           <li><a href="#timetable">Timetable</a></li>
           <li><a href="#resources">Resources</a></li>
           <li><a href="#registration">Register</a></li>
@@ -588,6 +627,27 @@
       <img src="assets/kisii-university-campus-sign.jpeg" alt="KISII UNIVERSITY campus sign" width="979" height="874" loading="lazy" decoding="async">
       <img class="learning-photo learning-photo--portrait" src="assets/computing-students-lab.jpeg" alt="Students working at computers in a computing lab" width="1054" height="700" loading="lazy" decoding="async">
       <img class="learning-photo" src="assets/computing-coding-class.jpeg" alt="Students practising programming during a computing class" width="1060" height="922" loading="lazy" decoding="async">
+    </section>
+
+    <section class="content-section" id="multimedia" aria-labelledby="multimedia-title">
+      <h2 id="multimedia-title">KISII UNIVERSITY Campus Introduction</h2>
+      <p class="section-intro">Watch the campus video or listen to its audio recording.</p>
+      <div class="media-grid">
+        <figure class="media-card">
+          <video controls preload="none" playsinline poster="assets/computing-department-poster.jpg" width="540" height="960" aria-label="KISII UNIVERSITY campus introduction video">
+            <source src="assets/computing-department-intro.mp4" type="video/mp4">
+            Your browser does not support HTML video.
+          </video>
+          <figcaption>KISII UNIVERSITY campus video</figcaption>
+        </figure>
+        <figure class="media-card">
+          <audio controls preload="none" aria-label="Audio recording from the campus video">
+            <source src="assets/computing-department-audio.mp3" type="audio/mpeg">
+            Your browser does not support HTML audio.
+          </audio>
+          <figcaption>Audio recording from the campus video</figcaption>
+        </figure>
+      </div>
     </section>
 
     <section class="content-section" id="about" aria-labelledby="about-title">
