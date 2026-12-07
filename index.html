@@ -250,6 +250,45 @@
       font-weight: 600;
     }
 
+    .media-optimizations {
+      margin-top: 1.5rem;
+      border-top: 1px solid var(--line);
+      padding-top: 1.25rem;
+    }
+
+    .media-optimizations h3 {
+      margin: 0 0 0.85rem;
+      font-size: 1.15rem;
+    }
+
+    .optimization-list {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.8rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .optimization-list li {
+      border-left: 3px solid var(--gold);
+      border-radius: 0.45rem;
+      padding: 0.8rem;
+      background: var(--pale-blue);
+    }
+
+    .optimization-list strong {
+      display: block;
+      margin-bottom: 0.25rem;
+      color: var(--navy);
+    }
+
+    .optimization-list p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
     .button {
       display: inline-block;
       border: 1px solid var(--gold);
@@ -568,6 +607,10 @@
         grid-template-columns: minmax(0, 1fr);
       }
 
+      .optimization-list {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
       .campus-gallery img {
         height: 210px;
       }
@@ -658,6 +701,23 @@
           </audio>
           <figcaption>Audio recording from the campus video</figcaption>
         </figure>
+      </div>
+      <div class="media-optimizations" aria-labelledby="optimization-title">
+        <h3 id="optimization-title">Three Multimedia Optimization Measures</h3>
+        <ul class="optimization-list">
+          <li>
+            <strong>Load media on demand</strong>
+            <p>Gallery photos lazy-load, while audio and video wait until playback is requested.</p>
+          </li>
+          <li>
+            <strong>Fit every screen</strong>
+            <p>Responsive media sizing and image dimensions adapt the layout and reduce page shifting.</p>
+          </li>
+          <li>
+            <strong>Use efficient formats</strong>
+            <p>A compact WebM video, MP4 fallback, poster image, and MP3 audio avoid unnecessary media downloads.</p>
+          </li>
+        </ul>
       </div>
     </section>
 
