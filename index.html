@@ -399,6 +399,48 @@
       color: var(--muted);
     }
 
+    .announcement-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(220px, 0.55fr);
+      align-items: start;
+      gap: 1.5rem;
+      border: 1px solid var(--line);
+      border-radius: 0.8rem;
+      padding: 1rem;
+      background: linear-gradient(135deg, #fff, #f7fbfe);
+    }
+
+    .announcement-card h3 {
+      margin-top: 0;
+    }
+
+    .announcement-poster,
+    .timetable-poster img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--line);
+      border-radius: 0.65rem;
+      box-shadow: 0 8px 24px rgb(9 43 76 / 10%);
+    }
+
+    .announcement-poster {
+      max-width: 360px;
+      margin-inline: auto;
+    }
+
+    .timetable-poster {
+      max-width: 440px;
+      margin: 1.5rem auto 0;
+    }
+
+    .timetable-poster figcaption {
+      margin-top: 0.5rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
     .program-list {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
@@ -713,6 +755,10 @@
         grid-template-columns: minmax(0, 1fr);
       }
 
+      .announcement-card {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
       .optimization-list {
         grid-template-columns: minmax(0, 1fr);
       }
@@ -801,7 +847,15 @@
       <h2 id="announcements-title">Department Announcements</h2>
       <button class="interactive-button" id="announcements-toggle" type="button" aria-controls="announcements-content" aria-expanded="true">Hide announcements</button>
       <div id="announcements-content">
-        <p>For current notices, lecture updates, and deadlines, check the official university student portal and department notice board.</p>
+        <article class="announcement-card">
+          <div>
+            <h3>KISII UNIVERSITY 16th Graduation Booklet Launch</h3>
+            <p><time datetime="2026-12-14">Monday, 14 December 2026</time> at 10:00 a.m.</p>
+            <p>The supplied poster lists the 16th Graduation Ceremony for <time datetime="2026-12-17">Thursday, 17 December 2026</time> at the Chancellor's Pavilion.</p>
+            <p><a href="https://www.kisiiuniversity.ac.ke/2026_graduationbooklet/" target="_blank" rel="noopener noreferrer">Open the 2026 graduation booklet (opens in a new tab)</a></p>
+          </div>
+          <img class="announcement-poster" src="assets/kisii-graduation-announcement-2026.jpeg" alt="KISII UNIVERSITY poster announcing the 16th Graduation Booklet launch on 14 December and graduation ceremony on 17 December 2026" width="1200" height="1500" loading="lazy" decoding="async">
+        </article>
       </div>
     </section>
 
@@ -866,7 +920,7 @@
 
     <section class="content-section" id="timetable" aria-labelledby="timetable-title">
       <h2 id="timetable-title">Lecture Timetable</h2>
-      <p class="section-intro">Sample first-year timetable. Please check the student portal for any updates.</p>
+      <p class="section-intro">Weekday lecture times, course codes, and venues from the supplied class timetable.</p>
       <div class="timetable-filter">
         <label for="timetable-day">Show lectures for</label>
         <select id="timetable-day">
@@ -883,49 +937,89 @@
       <p class="timetable-status" id="timetable-status" role="status" aria-live="polite">Showing the full timetable.</p>
       <div class="table-wrap">
         <table>
-          <caption>Computer Science — Year 1, Semester 1</caption>
+          <caption>Class times and locations listed on the supplied timetable poster</caption>
           <thead>
             <tr>
               <th scope="col">Day</th>
-              <th scope="col">9:00–11:00</th>
-              <th scope="col">11:30–13:30</th>
-              <th scope="col">14:00–16:00</th>
+              <th scope="col">Time</th>
+              <th scope="col">Course</th>
+              <th scope="col">Venue</th>
             </tr>
           </thead>
           <tbody>
             <tr data-day="Monday">
               <th scope="row">Monday</th>
-              <td>Programming Fundamentals</td>
-              <td>Discrete Mathematics</td>
-              <td>Study and tutorial</td>
+              <td>1–3 p.m.</td>
+              <td>COMP 303</td>
+              <td>C31</td>
+            </tr>
+            <tr data-day="Monday">
+              <th scope="row">Monday</th>
+              <td>3–5 p.m.</td>
+              <td>ACMP 355</td>
+              <td>Comp Lab 5</td>
             </tr>
             <tr data-day="Tuesday">
               <th scope="row">Tuesday</th>
-              <td>Computer Systems</td>
-              <td>Web Development Lab</td>
-              <td>Web Development Lab</td>
+              <td>1–3 p.m.</td>
+              <td>ACMP 353</td>
+              <td>Comp Lab 6</td>
+            </tr>
+            <tr data-day="Tuesday">
+              <th scope="row">Tuesday</th>
+              <td>3–5 p.m.</td>
+              <td>ACMP 342</td>
+              <td>Comp Lab 6</td>
             </tr>
             <tr data-day="Wednesday">
               <th scope="row">Wednesday</th>
-              <td>Discrete Mathematics</td>
-              <td>Academic Writing</td>
-              <td>Programming Workshop</td>
+              <td>11 a.m.–1 p.m.</td>
+              <td>ACMP 350</td>
+              <td>Comp Lab 5</td>
+            </tr>
+            <tr data-day="Wednesday">
+              <th scope="row">Wednesday</th>
+              <td>3–4 p.m.</td>
+              <td>ACMP 355</td>
+              <td>Online</td>
             </tr>
             <tr data-day="Thursday">
               <th scope="row">Thursday</th>
-              <td>Programming Fundamentals</td>
-              <td>Computer Systems</td>
-              <td>Faculty seminar</td>
+              <td>9–11 a.m.</td>
+              <td>ACMP 312</td>
+              <td>Comp Lab 6</td>
             </tr>
             <tr data-day="Friday">
               <th scope="row">Friday</th>
-              <td>Web Development</td>
-              <td>Group project</td>
-              <td>Office hours</td>
+              <td>1–2 p.m.</td>
+              <td>COMP 303</td>
+              <td>Online</td>
+            </tr>
+            <tr data-day="Friday">
+              <th scope="row">Friday</th>
+              <td>2–3 p.m.</td>
+              <td>ACMP 353</td>
+              <td>Online</td>
+            </tr>
+            <tr data-day="Friday">
+              <th scope="row">Friday</th>
+              <td>3–4 p.m.</td>
+              <td>ACMP 342</td>
+              <td>Online</td>
+            </tr>
+            <tr data-day="Friday">
+              <th scope="row">Friday</th>
+              <td>4–5 p.m.</td>
+              <td>ACMP 312</td>
+              <td>Online</td>
             </tr>
           </tbody>
         </table>
       </div>
+      <figure class="timetable-poster">
+        <img src="assets/department-class-timetable.jpeg" alt="Class timetable poster showing Monday through Friday courses, times, and locations" width="1024" height="1024" loading="lazy" decoding="async">
+        <figcaption>Supplied class timetable poster</figcaption>
+      </figure>
     </section>
 
     <section class="content-section" id="resources" aria-labelledby="resources-title">
