@@ -73,6 +73,7 @@ if (welcomeForm && welcomeName && welcomeMessage) {
 const inquiryForm = document.getElementById("student-inquiry-form");
 
 if (inquiryForm) {
+  const inquiryRecipient = "langatgeoffry643@gmail.com";
   const fullName = document.getElementById("full-name");
   const email = document.getElementById("email");
   const programme = document.getElementById("programme");
@@ -152,8 +153,26 @@ if (inquiryForm) {
       return;
     }
 
+    const selectedStudyMode = inquiryForm.querySelector('input[name="study_mode"]:checked');
+    const studyMode = selectedStudyMode.value === "full-time" ? "Full-time" : "Part-time";
+    const subject = `Computing Science Department inquiry from ${fullName.value.trim()}`;
+    const body = [
+      `Full name: ${fullName.value.trim()}`,
+      `Email address: ${email.value.trim()}`,
+      `Student ID: ${document.getElementById("student-id").value.trim() || "Not provided"}`,
+      `Programme: ${programme.options[programme.selectedIndex].text}`,
+      `Year of study: ${studyYear.options[studyYear.selectedIndex].text}`,
+      `Preferred study mode: ${studyMode}`,
+      "",
+      "Questions or additional information:",
+      document.getElementById("message").value.trim() || "None provided"
+    ].join("\n");
+
     if (feedback) {
-      feedback.textContent = "Your information is valid. This demonstration form does not send or save submissions.";
+      const emailDraft = document.createElement("a");
+      emailDraft.href = `mailto:${inquiryRecipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      emailDraft.textContent = "Open your email draft";
+      feedback.replaceChildren("Your inquiry is ready. ", emailDraft);
     }
   });
 
