@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Computing Science Department programmes, lecture timetable, and student registration at KISII UNIVERSITY's School of Information Science and Technology (SIST).">
   <title>COMPUTING SCIENCE DEPARTMENT | KISII UNIVERSITY</title>
+  <script src="script.js" defer></script>
   <style>
     :root {
       color-scheme: light;
@@ -310,6 +311,51 @@
       box-shadow: 0 12px 26px rgb(0 0 0 / 25%);
     }
 
+    .button--secondary {
+      border-color: rgb(255 255 255 / 65%);
+      background: transparent;
+      color: var(--surface);
+      box-shadow: none;
+    }
+
+    .button--secondary:hover,
+    .button--secondary:focus-visible {
+      background: rgb(255 255 255 / 14%);
+      color: var(--surface);
+    }
+
+    .hero-title--highlighted {
+      color: var(--gold);
+    }
+
+    .welcome-form {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: 0.65rem;
+      max-width: 650px;
+      margin-top: 1.25rem;
+    }
+
+    .welcome-form label {
+      display: block;
+      margin-bottom: 0.25rem;
+      color: var(--surface);
+    }
+
+    .welcome-form input {
+      width: min(100%, 300px);
+      background: rgb(255 255 255 / 96%);
+    }
+
+    .welcome-message {
+      flex-basis: 100%;
+      min-height: 1.6em;
+      margin: 0;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
     main {
       padding-block: 2.5rem 5rem;
     }
@@ -481,6 +527,23 @@
       gap: 0.4rem;
     }
 
+    .form-error {
+      margin: 0;
+      color: #a32020;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .form-feedback {
+      margin: 0.75rem 0 0;
+      color: #17613a;
+      font-weight: 650;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
     .form-field--full,
     fieldset,
     .form-actions {
@@ -540,6 +603,12 @@
       accent-color: var(--blue);
     }
 
+    .form-actions {
+      display: grid;
+      justify-items: start;
+      gap: 0.2rem;
+    }
+
     .form-actions button {
       border: 0;
       border-radius: 999px;
@@ -562,6 +631,43 @@
       margin: 0.75rem 0 0;
       color: var(--muted);
       font-size: 0.9rem;
+    }
+
+    .interactive-button {
+      border: 0;
+      border-radius: 999px;
+      padding: 0.7rem 1rem;
+      background: var(--blue);
+      color: var(--surface);
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .interactive-button:hover,
+    .interactive-button:focus-visible {
+      background: var(--navy);
+    }
+
+    .timetable-filter {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 0.8rem;
+      margin-block: 1rem;
+    }
+
+    .timetable-filter select {
+      width: min(100%, 260px);
+    }
+
+    .timetable-status {
+      min-height: 1.6em;
+      color: var(--muted);
+    }
+
+    tbody tr[hidden] {
+      display: none;
     }
 
     .site-footer {
@@ -654,6 +760,7 @@
         <ul>
           <li><a href="#about">About</a></li>
           <li><a href="#programmes">Programmes</a></li>
+          <li><a href="#announcements">Announcements</a></li>
           <li><a href="#multimedia">Media</a></li>
           <li><a href="#timetable">Timetable</a></li>
           <li><a href="#resources">Resources</a></li>
@@ -669,6 +776,15 @@
       <h1 id="page-title">COMPUTING SCIENCE DEPARTMENT</h1>
       <p>Build the knowledge and practical skills to solve real-world problems through computing, technology, and innovation.</p>
       <a class="button" href="#programmes">Explore our programmes</a>
+      <button class="button button--secondary" id="heading-color-toggle" type="button" aria-pressed="false">Change heading colour</button>
+      <form class="welcome-form" id="welcome-form">
+        <div>
+          <label for="welcome-name">Your name</label>
+          <input id="welcome-name" name="student_name" type="text" autocomplete="given-name" required>
+        </div>
+        <button class="button" type="submit">Show welcome</button>
+        <p class="welcome-message" id="welcome-message" role="status" aria-live="polite"></p>
+      </form>
     </div>
   </section>
 
@@ -679,6 +795,14 @@
       <img src="assets/kisii-university-campus-sign.jpeg" alt="KISII UNIVERSITY campus sign" width="979" height="874" loading="lazy" decoding="async">
       <img class="learning-photo learning-photo--portrait" src="assets/computing-students-lab.jpeg" alt="Students working at computers in a computing lab" width="1054" height="700" loading="lazy" decoding="async">
       <img class="learning-photo" src="assets/computing-coding-class.jpeg" alt="Students practising programming during a computing class" width="1060" height="922" loading="lazy" decoding="async">
+    </section>
+
+    <section class="content-section" id="announcements" aria-labelledby="announcements-title">
+      <h2 id="announcements-title">Department Announcements</h2>
+      <button class="interactive-button" id="announcements-toggle" type="button" aria-controls="announcements-content" aria-expanded="true">Hide announcements</button>
+      <div id="announcements-content">
+        <p>For current notices, lecture updates, and deadlines, check the official university student portal and department notice board.</p>
+      </div>
     </section>
 
     <section class="content-section" id="multimedia" aria-labelledby="multimedia-title">
@@ -743,11 +867,25 @@
     <section class="content-section" id="timetable" aria-labelledby="timetable-title">
       <h2 id="timetable-title">Lecture Timetable</h2>
       <p class="section-intro">Sample first-year timetable. Please check the student portal for any updates.</p>
+      <div class="timetable-filter">
+        <label for="timetable-day">Show lectures for</label>
+        <select id="timetable-day">
+          <option value="all">All scheduled days</option>
+          <option value="Monday">Monday</option>
+          <option value="Tuesday">Tuesday</option>
+          <option value="Wednesday">Wednesday</option>
+          <option value="Thursday">Thursday</option>
+          <option value="Friday">Friday</option>
+          <option value="Saturday">Saturday</option>
+          <option value="Sunday">Sunday</option>
+        </select>
+      </div>
+      <p class="timetable-status" id="timetable-status" role="status" aria-live="polite">Showing the full timetable.</p>
       <div class="table-wrap">
         <table>
           <caption>Computer Science — Year 1, Semester 1</caption>
           <thead>
-            <tr>
+            <tr data-day="Monday">
               <th scope="col">Day</th>
               <th scope="col">9:00–11:00</th>
               <th scope="col">11:30–13:30</th>
@@ -755,25 +893,25 @@
             </tr>
           </thead>
           <tbody>
-            <tr>
+            <tr data-day="Tuesday">
               <th scope="row">Monday</th>
               <td>Programming Fundamentals</td>
               <td>Discrete Mathematics</td>
               <td>Study and tutorial</td>
             </tr>
-            <tr>
+            <tr data-day="Wednesday">
               <th scope="row">Tuesday</th>
               <td>Computer Systems</td>
               <td>Web Development Lab</td>
               <td>Web Development Lab</td>
             </tr>
-            <tr>
+            <tr data-day="Thursday">
               <th scope="row">Wednesday</th>
               <td>Discrete Mathematics</td>
               <td>Academic Writing</td>
               <td>Programming Workshop</td>
             </tr>
-            <tr>
+            <tr data-day="Friday">
               <th scope="row">Thursday</th>
               <td>Programming Fundamentals</td>
               <td>Computer Systems</td>
@@ -802,17 +940,19 @@
     </section>
 
     <section class="content-section" id="registration" aria-labelledby="registration-title">
-      <h2 id="registration-title">Student Registration</h2>
-      <p class="section-intro">Complete the form to register your interest in a department programme.</p>
-      <form action="#" method="get">
+      <h2 id="registration-title">Student Inquiry &amp; Registration</h2>
+      <p class="section-intro">Register your interest in a department programme or send a question to the department.</p>
+      <form action="#" method="get" id="student-inquiry-form">
         <div class="form-grid">
           <div class="form-field">
             <label for="full-name">Full name</label>
-            <input id="full-name" name="full_name" type="text" autocomplete="name" required>
+            <input id="full-name" name="full_name" type="text" autocomplete="name" aria-describedby="full-name-error" required>
+            <p class="form-error" id="full-name-error" hidden></p>
           </div>
           <div class="form-field">
             <label for="email">Email address</label>
-            <input id="email" name="email" type="email" autocomplete="email" required>
+            <input id="email" name="email" type="email" autocomplete="email" aria-describedby="email-error" required>
+            <p class="form-error" id="email-error" hidden></p>
           </div>
           <div class="form-field">
             <label for="student-id">Student ID (if available)</label>
@@ -820,7 +960,7 @@
           </div>
           <div class="form-field">
             <label for="programme">Programme of interest</label>
-            <select id="programme" name="programme" required>
+            <select id="programme" name="programme" aria-describedby="programme-error" required>
               <option value="">Select a programme</option>
               <option value="computer-science">BSc Computer Science</option>
               <option value="information-technology">BSc Information Technology</option>
@@ -829,10 +969,11 @@
               <option value="data-science">MSc Data Science</option>
               <option value="cybersecurity">MSc Cybersecurity</option>
             </select>
+            <p class="form-error" id="programme-error" hidden></p>
           </div>
           <div class="form-field">
             <label for="study-year">Year of study</label>
-            <select id="study-year" name="study_year" required>
+            <select id="study-year" name="study_year" aria-describedby="study-year-error" required>
               <option value="">Select a year</option>
               <option value="1">Year 1</option>
               <option value="2">Year 2</option>
@@ -840,13 +981,15 @@
               <option value="4">Year 4</option>
               <option value="postgraduate">Postgraduate</option>
             </select>
+            <p class="form-error" id="study-year-error" hidden></p>
           </div>
-          <fieldset>
+          <fieldset id="study-mode-group" aria-describedby="study-mode-error">
             <legend>Preferred study mode</legend>
             <div class="choice-list">
               <label class="choice"><input type="radio" name="study_mode" value="full-time" required> Full-time</label>
               <label class="choice"><input type="radio" name="study_mode" value="part-time"> Part-time</label>
             </div>
+            <p class="form-error" id="study-mode-error" hidden></p>
           </fieldset>
           <div class="form-field form-field--full">
             <label for="message">Questions or additional information</label>
@@ -855,6 +998,7 @@
           <div class="form-actions">
             <button type="submit">Submit registration</button>
             <p class="form-note">This demonstration form does not send information to a server.</p>
+            <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
           </div>
         </div>
       </form>
