@@ -361,10 +361,6 @@
     }
 
     .announcement-card {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(220px, 0.55fr);
-      align-items: start;
-      gap: 1.5rem;
       border: 1px solid var(--line);
       border-radius: 0.8rem;
       padding: 1rem;
@@ -375,7 +371,6 @@
       margin-top: 0;
     }
 
-    .announcement-poster,
     .timetable-poster img {
       display: block;
       width: 100%;
@@ -383,11 +378,6 @@
       border: 1px solid var(--line);
       border-radius: 0.65rem;
       box-shadow: 0 8px 24px rgb(9 43 76 / 10%);
-    }
-
-    .announcement-poster {
-      max-width: 360px;
-      margin-inline: auto;
     }
 
     .timetable-poster {
@@ -716,10 +706,6 @@
         grid-template-columns: minmax(0, 1fr);
       }
 
-      .announcement-card {
-        grid-template-columns: minmax(0, 1fr);
-      }
-
       .campus-gallery img {
         height: 210px;
       }
@@ -805,13 +791,9 @@
       <button class="interactive-button" id="announcements-toggle" type="button" aria-controls="announcements-content" aria-expanded="true">Hide announcements</button>
       <div id="announcements-content">
         <article class="announcement-card">
-          <div>
-            <h3>KISII UNIVERSITY 16th Graduation Booklet Launch</h3>
-            <p><time datetime="2026-12-14">Monday, 14 December 2026</time> at 10:00 a.m.</p>
-            <p>The supplied poster lists the 16th Graduation Ceremony for <time datetime="2026-12-17">Thursday, 17 December 2026</time> at the Chancellor's Pavilion.</p>
-            <p><a href="https://www.kisiiuniversity.ac.ke/2026_graduationbooklet/" target="_blank" rel="noopener noreferrer">Open the 2026 graduation booklet (opens in a new tab)</a></p>
-          </div>
-          <img class="announcement-poster" src="assets/kisii-graduation-announcement-2026.jpeg" alt="KISII UNIVERSITY poster announcing the 16th Graduation Booklet launch on 14 December and graduation ceremony on 17 December 2026" width="1200" height="1500" loading="lazy" decoding="async">
+          <h3>KISII UNIVERSITY 16th Graduation Ceremony</h3>
+          <p>The supplied announcement lists the 16th Graduation Ceremony for <time datetime="2026-12-17">Thursday, 17 December 2026</time> at the Chancellor's Pavilion.</p>
+          <p><a href="https://www.kisiiuniversity.ac.ke/2026_graduationbooklet/" target="_blank" rel="noopener noreferrer">Open the 2026 graduation booklet (opens in a new tab)</a></p>
         </article>
       </div>
     </section>
